@@ -351,6 +351,7 @@ chips();render();updateCart();
 .aprice{font-weight:900;color:var(--burnt);font-size:19px}
 .astatus{font-family:inherit;font-weight:800;padding:10px 14px;border-radius:999px;border:2px solid #e2d7bf;background:#fff;cursor:pointer}
 .pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:900;background:var(--sand);color:var(--navy)}
+.pfimg{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0 16px}.pfimg img{width:150px;height:110px;object-fit:cover;border-radius:14px;border:2px solid #e2d7bf;background:var(--sand)}.pfimg .grow{flex:1;min-width:220px}.pfimg input[type=file]{margin-bottom:10px}.pfmsg{color:var(--burnt);font-weight:800;font-size:14px;line-height:1.8}
 .pill.new{background:#dbeafe;color:#1d4ed8}.pill.doing{background:#fef3c7;color:#92400e}.pill.done{background:#dcfce7;color:#166534}
 @media(max-width:760px){.astats{grid-template-columns:1fr 1fr}.aform .row{grid-template-columns:1fr}.admincard{padding:26px 20px}}
 </style>
@@ -410,6 +411,16 @@ chips();render();updateCart();
      </div>
      <label>وصف المنتج</label>
      <textarea id="pfDesc" rows="2" placeholder="وصف قصير يظهر تحت المنتج في الكتالوج"></textarea>
+     <label>صورة المنتج</label>
+     <div class="pfimg">
+      <img id="pfPreview" alt="معاينة صورة المنتج">
+      <div class="grow">
+       <input type="file" id="pfFile" accept="image/*" onchange="onProductImageFile(this)">
+       <input id="pfImgUrl" placeholder="أو الصق لينك صورة (اختياري)" oninput="onProductImageUrl(this.value)" inputmode="url">
+       <div class="pfmsg" id="pfImgMsg">ارفع صورة من جهازك أو الصق لينك، وهتظهر في الكتالوج فورًا بعد الحفظ. الصورة المرفوعة بتتصغر تلقائيًا عشان تتحفظ على الجهاز.</div>
+      </div>
+     </div>
+     <input type="hidden" id="pfImgData">
      <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button class="abtn" style="width:auto" type="submit" id="pfSubmit">إضافة المنتج للكتالوج</button>
       <button class="abtn ghost small" type="button" onclick="resetProdForm()">إلغاء التعديل</button>
@@ -449,8 +460,11 @@ let SETTINGS={store:'Rovenda Outdoor',wa:'201288118186'};
 let ORDERS=[];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function lsGet(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
-function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function saveProducts(){lsSet(LS_P,PRODUCTS.map(p=>({...p,img:(p.img&&p.img.indexOf('data:')===0)?'':p.img})))}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function saveProducts(){const ok=lsSet(LS_P,PRODUCTS.map(p=>({...p,img:p.custom?p.img:''})));
+ if(!ok){const m='⚠️ مساحة التخزين على الجهاز ممتلئة، فآخر تعديل (خصوصًا الصور) ما اتحفظش بعد إعادة التحميل. جرّب صورة أصغر أو استعد البيانات الأصلية.';
+  const el=document.getElementById('pfImgMsg');if(el)el.textContent=m;alert(m)}
+ return ok}
 function loadAdminData(){
  const sp=lsGet(LS_P);
  if(Array.isArray(sp)&&sp.length){PRODUCTS=sp.map(p=>({...p,img:p.img||DEFAULT_IMG[p.id]||DEFAULT_IMG[1]}))}
@@ -529,6 +543,30 @@ function renderAdmin(){
  document.getElementById('setStore').value=SETTINGS.store;
  document.getElementById('setWa').value=SETTINGS.wa.replace(/^20/,'0');
 }
+function setPfPreview(src){const im=document.getElementById('pfPreview');if(im)im.src=src||DEFAULT_IMG[1]}
+function onProductImageUrl(v){v=v.trim();if(v){document.getElementById('pfImgData').value='';document.getElementById('pfFile').value='';setPfPreview(v);
+ document.getElementById('pfImgMsg').textContent='هيتم استخدام لينك الصورة ده بعد الحفظ.'}}
+function onProductImageFile(input){
+ const f=input.files&&input.files[0];if(!f)return;
+ if(!f.type||f.type.indexOf('image/')!==0){alert('اختار ملف صورة من فضلك.');input.value='';return}
+ const msg=document.getElementById('pfImgMsg');msg.textContent='جاري تجهيز الصورة وتصغيرها…';
+ const url=URL.createObjectURL(f),im=new Image();
+ im.onload=function(){
+  const max=900,scale=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));
+  const c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));
+  const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);
+  let data=c.toDataURL('image/jpeg',0.82);
+  if(data.length>420000)data=c.toDataURL('image/jpeg',0.62);
+  URL.revokeObjectURL(url);
+  document.getElementById('pfImgData').value=data;
+  document.getElementById('pfImgUrl').value='';
+  setPfPreview(data);
+  msg.textContent='الصورة جاهزة ('+c.width+'×'+c.height+')، اضغط حفظ عشان تظهر في الكتالوج.';
+ };
+ im.onerror=function(){URL.revokeObjectURL(url);msg.textContent='⚠️ ما قدرناش نقرأ الصورة دي، جرّب صورة تانية.';input.value=''};
+ im.src=url;
+}
 function cleanText(s){return s.replace(/[<>]/g,'').trim()}
 function saveProduct(e){
  e.preventDefault();
@@ -538,9 +576,14 @@ function saveProduct(e){
   price:Math.max(1,parseInt(document.getElementById('pfPrice').value,10)||0),
   seats:Math.max(1,parseInt(document.getElementById('pfSeats').value,10)||1),
   desc:cleanText(document.getElementById('pfDesc').value)};
- if(id){const p=PRODUCTS.find(x=>x.id==id);Object.assign(p,data);toast('اتعدل المنتج وانعكس على الكتالوج ✅')}
+ const imgData=document.getElementById('pfImgData').value;
+ const imgUrl=document.getElementById('pfImgUrl').value.trim();
+ const newImg=imgData||imgUrl;
+ if(id){const p=PRODUCTS.find(x=>x.id==id);Object.assign(p,data);
+  if(newImg){p.img=newImg;p.custom=1}
+  toast('اتعدل المنتج وانعكس على الكتالوج ✅')}
  else{const nid=PRODUCTS.length?Math.max(...PRODUCTS.map(x=>x.id))+1:1;
-  PRODUCTS.unshift({id:nid,badge:'جديد',img:DEFAULT_IMG[1],...data});toast('اتضاف المنتج للكتالوج ✅')}
+  PRODUCTS.unshift({id:nid,badge:'جديد',img:newImg||DEFAULT_IMG[1],custom:newImg?1:0,...data});toast('اتضاف المنتج للكتالوج ✅')}
  saveProducts();resetProdForm();render();updateCart();renderAdmin();
  return false;
 }
@@ -552,6 +595,10 @@ function editProduct(id){
  document.getElementById('pfPrice').value=p.price;
  document.getElementById('pfSeats').value=p.seats;
  document.getElementById('pfDesc').value=p.desc;
+ document.getElementById('pfImgData').value='';document.getElementById('pfFile').value='';
+ document.getElementById('pfImgUrl').value=(p.custom&&p.img&&p.img.indexOf('data:')!==0)?p.img:'';
+ setPfPreview(p.img);
+ document.getElementById('pfImgMsg').textContent='دي الصورة الحالية. ارفع صورة جديدة أو الصق لينك عشان تبدلها، أو سيبها زي ما هي.';
  document.getElementById('prodFormTitle').textContent='تعديل: '+p.name;
  document.getElementById('pfSubmit').textContent='حفظ التعديل';
  document.getElementById('asec-prods').scrollIntoView({behavior:'smooth'});
@@ -566,6 +613,9 @@ function resetProdForm(){
  document.getElementById('pfId').value='';
  ['pfName','pfPrice','pfDesc'].forEach(i=>document.getElementById(i).value='');
  document.getElementById('pfSeats').value=4;document.getElementById('pfCat').value='sets';
+ document.getElementById('pfImgData').value='';document.getElementById('pfImgUrl').value='';document.getElementById('pfFile').value='';
+ setPfPreview(DEFAULT_IMG[1]);
+ document.getElementById('pfImgMsg').textContent='ارفع صورة من جهازك أو الصق لينك، وهتظهر في الكتالوج فورًا بعد الحفظ.';
  document.getElementById('prodFormTitle').textContent='إضافة منتج جديد';
  document.getElementById('pfSubmit').textContent='إضافة المنتج للكتالوج';
 }
@@ -588,7 +638,7 @@ function saveSettings(e){
  lsSet(LS_S,SETTINGS);applySettings();renderAdmin();toast('اتحفظت الإعدادات وانعكست على الموقع ✅');
  return false;
 }
-loadAdminData();applySettings();render();updateCart();
+loadAdminData();applySettings();render();updateCart();setPfPreview(DEFAULT_IMG[1]);
 if(location.hash==='#admin')openAdmin();
 window.addEventListener('hashchange',()=>{if(location.hash==='#admin')openAdmin()});
 </script>
