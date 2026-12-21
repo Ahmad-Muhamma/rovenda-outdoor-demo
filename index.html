@@ -22,15 +22,22 @@
 <meta name="twitter:description" content="أطقم جلوس وركنات وسفرات خارجية ومرجيحات بتصميمات راقية وخامات تتحمل الشمس والعوامل الجوية. أسعار معلنة وطلب واتساب في ضغطة واحدة.">
 <meta name="twitter:image" content="https://ahmad-muhamma.github.io/rovenda-outdoor-demo/og-cover.jpg">
 <meta name="twitter:image:alt" content="Rovenda Outdoor — أثاث خارجي فاخر">
-<link rel="preload" as="image" href="img/hero-1200.jpg" imagesrcset="img/hero-800.jpg 800w, img/hero-1200.jpg 1200w" imagesizes="100vw" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="preload" as="image" type="image/avif" href="img/hero-1200.avif" imagesrcset="img/hero-800.avif 800w, img/hero-1200.avif 1200w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/cairo-arabic.woff2" crossorigin>
 <style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/cairo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/marcellus-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/marcellus-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 :root{--navy:#0b1e3a;--navy2:#12294d;--burnt:#c2571b;--leaf:#4a7c59;--gold:#c9a227;--cream:#faf6ee;--sand:#f1e8d8;--ink:#1c2430;--muted:#6b7280;--wa:#1faa55}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
 img{max-width:100%;display:block}
+picture{display:contents}
+img.fadeimg{opacity:0;transition:opacity .45s}
+img.fadeimg.ld{opacity:1}
 a{text-decoration:none;color:inherit}
 .wrap{max-width:1220px;margin:auto;padding:0 20px}
 .samplebar{background:var(--navy);color:#e8ddc4;text-align:center;font-size:13px;padding:7px 12px}
@@ -68,7 +75,7 @@ section{padding:70px 0}
 .sec-head h2{font-size:clamp(28px,4.5vw,42px);font-weight:900;color:var(--navy)}
 .sec-head p{color:var(--muted);max-width:620px;margin:8px auto 0;line-height:1.9}
 .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.cat{position:relative;border-radius:20px;overflow:hidden;cursor:pointer;height:210px;border:0;padding:0;font-family:inherit}
+.cat{position:relative;border-radius:20px;overflow:hidden;cursor:pointer;height:210px;border:0;padding:0;font-family:inherit;background:var(--sand)}
 .cat img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .cat:hover img{transform:scale(1.08)}
 .cat span{position:absolute;inset:auto 0 0;padding:34px 14px 14px;background:linear-gradient(to top,rgba(8,20,40,.9),transparent);color:#fff;font-weight:900;font-size:19px;text-align:right}
@@ -80,7 +87,7 @@ section{padding:70px 0}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 14px 40px rgba(11,30,58,.10);display:flex;flex-direction:column;transition:transform .35s}
 .card:hover{transform:translateY(-6px)}
-.card .ph{position:relative;overflow:hidden;cursor:zoom-in}
+.card .ph{position:relative;overflow:hidden;cursor:zoom-in;background:var(--sand)}
 .card .ph img{width:100%;height:250px;object-fit:cover;transition:transform .6s}
 .card:hover .ph img{transform:scale(1.07)}
 .badge{position:absolute;top:14px;inset-inline-start:14px;background:var(--burnt);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:5px 14px}
@@ -103,7 +110,7 @@ section{padding:70px 0}
 .dcard h3{color:var(--gold);font-size:24px;margin:8px 0}
 .dcard p{color:#cfd8ea;line-height:1.9;font-size:15px}
 .why{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center}
-.why img{border-radius:26px;height:430px;width:100%;object-fit:cover}
+.why img{border-radius:26px;height:430px;width:100%;object-fit:cover;background:var(--sand)}
 .why h2{font-size:36px;color:var(--navy);font-weight:900;margin-bottom:16px}
 .why li{list-style:none;padding:13px 0;border-bottom:1px solid #e7dcc4;line-height:1.9}
 .why li b{color:var(--burnt)}
@@ -207,7 +214,7 @@ nav.links a:hover{border-bottom-color:var(--gold)}
 <a class="mwa" target="_blank" onclick="closeMenu()" href="https://wa.me/201288118186?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A3%D8%B7%D9%82%D9%85%20Rovenda%20Outdoor">تواصل واتساب</a>
 </nav></header>
 <div class="hero" id="home">
-<img class="bg" src="img/hero-1200.jpg" srcset="img/hero-800.jpg 800w, img/hero-1200.jpg 1200w" sizes="100vw" width="1200" height="675" alt="أثاث خارجي فاخر Rovenda" fetchpriority="high" decoding="async">
+<picture><source type="image/avif" srcset="img/hero-800.avif 800w, img/hero-1200.avif 1200w" sizes="100vw"><source type="image/webp" srcset="img/hero-800.webp 800w, img/hero-1200.webp 1200w" sizes="100vw"><img class="bg" src="img/hero-1200.jpg" srcset="img/hero-800.jpg 800w, img/hero-1200.jpg 1200w" sizes="100vw" width="1200" height="675" alt="أثاث خارجي فاخر Rovenda" fetchpriority="high" decoding="async"></picture>
 <div class="wrap">
 <div class="eyebrow">WHERE LUXURY MEETS OUTDOOR COMFORT</div>
 <h1>فخامة تليق بحديقتك…<br>وراحة تدوم <em>طول الموسم</em></h1>
@@ -226,11 +233,11 @@ nav.links a:hover{border-bottom-color:var(--gold)}
 <section id="cats"><div class="wrap">
 <div class="sec-head reveal"><div class="eyebrow">COLLECTIONS</div><h2>تسوق حسب الفئة</h2><p>اضغط أي فئة وهيتفلتر الكتالوج تحت على طول.</p></div>
 <div class="cats">
-<button class="cat reveal" onclick="filterCat('sets')"><img src="img/cat-sets.jpg" alt="أطقم جلوس" width="600" height="450" loading="lazy" decoding="async"><span>أطقم جلوس</span></button>
-<button class="cat reveal" onclick="filterCat('corner')"><img src="img/cat-corner.jpg" alt="ركنات" width="600" height="450" loading="lazy" decoding="async"><span>ركنات</span></button>
-<button class="cat reveal" onclick="filterCat('dining')"><img src="img/cat-dining.jpg" alt="سفرات خارجية" width="600" height="450" loading="lazy" decoding="async"><span>سفرات خارجية</span></button>
-<button class="cat reveal" onclick="filterCat('swing')"><img src="img/cat-swing.jpg" alt="مرجيحات" width="600" height="450" loading="lazy" decoding="async"><span>مرجيحات</span></button>
-<button class="cat reveal" onclick="filterCat('umbrella')"><img src="img/cat-umbrella.jpg" alt="شمسيات" width="600" height="450" loading="lazy" decoding="async"><span>شمسيات</span></button>
+<button class="cat reveal" onclick="filterCat('sets')"><picture><source type="image/avif" srcset="img/cat-sets.avif"><source type="image/webp" srcset="img/cat-sets.webp"><img src="img/cat-sets.jpg" alt="أطقم جلوس" width="600" height="450" loading="lazy" decoding="async"></picture><span>أطقم جلوس</span></button>
+<button class="cat reveal" onclick="filterCat('corner')"><picture><source type="image/avif" srcset="img/cat-corner.avif"><source type="image/webp" srcset="img/cat-corner.webp"><img src="img/cat-corner.jpg" alt="ركنات" width="600" height="450" loading="lazy" decoding="async"></picture><span>ركنات</span></button>
+<button class="cat reveal" onclick="filterCat('dining')"><picture><source type="image/avif" srcset="img/cat-dining.avif"><source type="image/webp" srcset="img/cat-dining.webp"><img src="img/cat-dining.jpg" alt="سفرات خارجية" width="600" height="450" loading="lazy" decoding="async"></picture><span>سفرات خارجية</span></button>
+<button class="cat reveal" onclick="filterCat('swing')"><picture><source type="image/avif" srcset="img/cat-swing.avif"><source type="image/webp" srcset="img/cat-swing.webp"><img src="img/cat-swing.jpg" alt="مرجيحات" width="600" height="450" loading="lazy" decoding="async"></picture><span>مرجيحات</span></button>
+<button class="cat reveal" onclick="filterCat('umbrella')"><picture><source type="image/avif" srcset="img/cat-umbrella.avif"><source type="image/webp" srcset="img/cat-umbrella.webp"><img src="img/cat-umbrella.jpg" alt="شمسيات" width="600" height="450" loading="lazy" decoding="async"></picture><span>شمسيات</span></button>
 </div></div></section>
 <section id="shop" style="background:var(--sand)"><div class="wrap">
 <div class="sec-head reveal"><div class="eyebrow">THE CATALOG</div><h2>كتالوج Rovenda بالأسعار</h2><p>أصناف حقيقية بأسعارها المنشورة. ضيف للسلة بالكمية، أو اطلب أي طقم لوحده واتساب.</p></div>
@@ -250,7 +257,7 @@ nav.links a:hover{border-bottom-color:var(--gold)}
 <div class="dcard reveal"><div class="pin">📍</div><h3>التجمع الخامس</h3><p>فخامة Rovenda وصلت لفلل وحدائق التجمع الخامس.</p></div>
 </div></div></section>
 <section id="why"><div class="wrap why">
-<img class="reveal" src="img/why.jpg" alt="تفاصيل خامات Rovenda" width="600" height="450" loading="lazy" decoding="async">
+<picture><source type="image/avif" srcset="img/why.avif"><source type="image/webp" srcset="img/why.webp"><img class="reveal" src="img/why.jpg" alt="تفاصيل خامات Rovenda" width="600" height="450" loading="lazy" decoding="async"></picture>
 <div class="reveal"><div class="eyebrow" style="color:var(--burnt)">WHY ROVENDA</div>
 <h2>ليه العملاء بيختاروا روفيندا؟</h2>
 <ul>
@@ -333,6 +340,12 @@ document.addEventListener('click',e=>{const p=document.getElementById('menuPanel
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;closeMenu();if(document.getElementById('lightbox').classList.contains('open'))closeLB()});
 const ARnorm=s=>String(s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0629/g,'\u0647').replace(/\u0649/g,'\u064A').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A').toLowerCase();
 const ARhit=(p,q)=>{const hay=ARnorm(p.name)+' '+ARnorm(p.desc||'');return ARnorm(q).split(/\s+/).filter(Boolean).every(t=>{const v=[t];if(t.length>3&&t.startsWith('\u0627\u0644'))v.push(t.slice(2));if(t.length>3&&t.startsWith('\u0627'))v.push(t.slice(1));return v.some(x=>hay.includes(x))})};
+function picHTML(p){
+ const img='<img loading="lazy" decoding="async" width="600" height="450" src="'+p.img+'" alt="'+p.name+'">';
+ if(!/\.jpg$/.test(p.img||''))return img;
+ const b=p.img.replace(/\.jpg$/,'');
+ return '<picture><source type="image/avif" srcset="'+b+'.avif"><source type="image/webp" srcset="'+b+'.webp">'+img+'</picture>';
+}
 function render(){
  const q=document.getElementById('search').value.trim(),s=document.getElementById('sort').value;
  let list=PRODUCTS.filter(p=>(activeCat==='all'||p.cat===activeCat)&&(!q||ARhit(p,q)));
@@ -342,12 +355,13 @@ function render(){
  visibleIds=list.map(p=>p.id);
  document.getElementById('none').style.display=list.length?'none':'block';
  document.getElementById('grid').innerHTML=list.map(p=>
- '<article class="card reveal in"><div class="ph" onclick="openLB('+p.id+')"><img loading="lazy" decoding="async" width="600" height="450" src="'+p.img+'" alt="'+p.name+'">'+(p.badge?'<span class="badge">'+p.badge+'</span>':'')+'</div>'+
+ '<article class="card reveal in"><div class="ph" onclick="openLB('+p.id+')">'+picHTML(p)+''+(p.badge?'<span class="badge">'+p.badge+'</span>':'')+'</div>'+
  '<div class="bd"><h3>'+p.name+'</h3><p class="desc">'+p.desc+'</p>'+
  '<div class="price">'+fmt(p.price)+' <small>جنيه</small></div>'+
  '<div class="qtyrow"><div class="qty"><button onclick="chg('+p.id+',-1)">−</button><output id="q'+p.id+'">'+(qtys[p.id]||1)+'</output><button onclick="chg('+p.id+',1)">+</button></div>'+
  '<button class="addbtn" onclick="addCart('+p.id+')">ضيف للسلة 🛒</button></div>'+
  '<button class="orderbtn" onclick="orderOne('+p.id+')">اطلب الآن واتساب 💬</button></div></article>').join('');
+ hookImgs(document.getElementById('grid'));
 }
 function chg(id,d){qtys[id]=Math.max(1,(qtys[id]||1)+d);document.getElementById('q'+id).textContent=qtys[id]}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
@@ -406,6 +420,48 @@ document.getElementById('lbOrder').onclick=()=>orderOne(lbId);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 chips();render();updateCart();
+/* progressive images: fade on decode + prefetch the rest in the background */
+function hookImgs(root){
+ (root||document).querySelectorAll('img').forEach(img=>{
+  if(img.dataset.ld)return;
+  const done=()=>{img.classList.remove('fadeimg');img.classList.add('ld');img.dataset.ld='1'};
+  if(img.complete&&img.naturalWidth){done();return}
+  img.classList.add('fadeimg');
+  img.addEventListener('load',done,{once:true});
+  img.addEventListener('error',done,{once:true});
+ });
+}
+const WEBP_OK=(function(){try{return document.createElement('canvas').toDataURL('image/webp').indexOf('image/webp')===0}catch(e){return false}})();
+const AVIF_OK=(function(){try{return document.createElement('canvas').toDataURL('image/avif').indexOf('image/avif')===0}catch(e){return false}})();
+function warmCache(){
+ const urls=[];
+ document.querySelectorAll('picture').forEach(pic=>{
+  const src=pic.querySelector('source[type="image/avif"]');
+  const webp=pic.querySelector('source[type="image/webp"]');
+  const img=pic.querySelector('img');
+  if(AVIF_OK&&src)urls.push(src.getAttribute('srcset').split(',')[0].trim().split(' ')[0]);
+  else if(WEBP_OK&&webp)urls.push(webp.getAttribute('srcset').split(',')[0].trim().split(' ')[0]);
+  else if(img)urls.push(img.getAttribute('src'));
+ });
+ const list=[...new Set(urls.filter(Boolean))];
+ let i=0,active=0;const MAX=3;
+ function next(){
+  while(active<MAX&&i<list.length){
+   const u=list[i++];active++;
+   const im=new Image();im.decoding='async';
+   try{im.fetchPriority='low'}catch(e){}
+   im.onload=im.onerror=()=>{active--;next()};
+   im.src=u;
+  }
+ }
+ next();
+}
+function afterIdle(fn){
+ if(document.readyState==='complete')fn();
+ else window.addEventListener('load',fn,{once:true});
+}
+afterIdle(()=>{hookImgs(document);if('requestIdleCallback' in window)requestIdleCallback(()=>warmCache(),{timeout:1500});else setTimeout(warmCache,600)});
+
 </script>
 <style>
 .adminwrap{position:fixed;inset:0;z-index:120;background:#071426;display:none;overflow:auto;color:var(--ink)}
