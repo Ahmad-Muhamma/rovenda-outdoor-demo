@@ -22,7 +22,8 @@
 <meta name="twitter:description" content="أطقم جلوس وركنات وسفرات خارجية ومرجيحات بتصميمات راقية وخامات تتحمل الشمس والعوامل الجوية. أسعار معلنة وطلب واتساب في ضغطة واحدة.">
 <meta name="twitter:image" content="https://ahmad-muhamma.github.io/rovenda-outdoor-demo/og-cover.jpg">
 <meta name="twitter:image:alt" content="Rovenda Outdoor — أثاث خارجي فاخر">
-<link rel="preload" as="image" type="image/avif" href="img/hero-1200.avif" imagesrcset="img/hero-800.avif 800w, img/hero-1200.avif 1200w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="img/hero-m.avif" media="(max-width:700px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="img/hero-1200.avif" imagesrcset="img/hero-800.avif 800w, img/hero-1200.avif 1200w" imagesizes="100vw" media="(min-width:701px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-arabic.woff2" crossorigin>
 <style>
 @font-face{font-family:'Cairo';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
@@ -52,10 +53,11 @@ nav.links{margin-inline-start:auto;display:flex;gap:22px;font-weight:700;font-si
 nav.links a:hover{color:var(--gold)}
 .cartbtn{margin-inline-start:8px;background:var(--burnt);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-family:inherit;font-weight:800;cursor:pointer;font-size:15px;white-space:nowrap;flex:0 0 auto}
 .cartbtn .count{background:#fff;color:var(--burnt);border-radius:50%;padding:0 7px;margin-inline-start:6px;font-size:13px}
-.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,20,40,.88) 8%,rgba(8,20,40,.35) 45%,rgba(8,20,40,.15))}
-.hero .wrap{position:relative;z-index:2;padding:70px 20px 60px;width:100%}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;background:#0b1a2f;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-8%;background-image:url("data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAADQBQCdASogABIAPt1apkyopSOiMAgBEBuJQBfnZYJ0QYdPoAbFRMIYwSqWNhW/Yo3cWv9SdqcgAP7atNCDtfcK7sF3A6C4HPTZ18eq8wxN6CWEtVxsVJZYoVyAW93ZQzzuF2KUEDJ04g8izKJePIOWwTUA8YsNyt26dXy9FYFifHi1yRskOz7VcTMr2mqzfzYPT5MTf+RaN1fXfLO5OLb0gFPswvsGARkd4V+v+mR+vC1W6MTWcrcu8+u716BXzqsMTyshAME2O/zPcj3yhuwPxvkEjV1pdBfY3SGeYSLIZy7kXPuBSkpKoAA=");background-position:center;background-size:cover;filter:blur(16px);z-index:0}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.hero::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(to top,rgba(8,20,40,.88) 8%,rgba(8,20,40,.35) 45%,rgba(8,20,40,.15))}
+.hero .wrap{position:relative;z-index:3;padding:70px 20px 60px;width:100%}
 .eyebrow{letter-spacing:4px;color:var(--gold);font-weight:800;font-size:14px}
 .hero h1{font-size:clamp(38px,6.5vw,72px);font-weight:900;line-height:1.15;margin:10px 0}
 .hero h1 em{color:var(--gold);font-style:normal}
@@ -214,7 +216,7 @@ nav.links a:hover{border-bottom-color:var(--gold)}
 <a class="mwa" target="_blank" onclick="closeMenu()" href="https://wa.me/201288118186?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A3%D8%B7%D9%82%D9%85%20Rovenda%20Outdoor">تواصل واتساب</a>
 </nav></header>
 <div class="hero" id="home">
-<picture><source type="image/avif" srcset="img/hero-800.avif 800w, img/hero-1200.avif 1200w" sizes="100vw"><source type="image/webp" srcset="img/hero-800.webp 800w, img/hero-1200.webp 1200w" sizes="100vw"><img class="bg" src="img/hero-1200.jpg" srcset="img/hero-800.jpg 800w, img/hero-1200.jpg 1200w" sizes="100vw" width="1200" height="675" alt="أثاث خارجي فاخر Rovenda" fetchpriority="high" decoding="async"></picture>
+<picture><source media="(max-width:700px)" type="image/avif" srcset="img/hero-m.avif"><source media="(max-width:700px)" type="image/webp" srcset="img/hero-m.webp"><source media="(max-width:700px)" type="image/jpeg" srcset="img/hero-m.jpg"><source type="image/avif" srcset="img/hero-800.avif 800w, img/hero-1200.avif 1200w" sizes="100vw"><source type="image/webp" srcset="img/hero-800.webp 800w, img/hero-1200.webp 1200w" sizes="100vw"><img class="bg" src="img/hero-1200.jpg" srcset="img/hero-800.jpg 800w, img/hero-1200.jpg 1200w" sizes="100vw" width="1200" height="675" alt="أثاث خارجي فاخر Rovenda" fetchpriority="high" decoding="async"></picture>
 <div class="wrap">
 <div class="eyebrow">WHERE LUXURY MEETS OUTDOOR COMFORT</div>
 <h1>فخامة تليق بحديقتك…<br>وراحة تدوم <em>طول الموسم</em></h1>
@@ -436,6 +438,7 @@ const AVIF_OK=(function(){try{return document.createElement('canvas').toDataURL(
 function warmCache(){
  const urls=[];
  document.querySelectorAll('picture').forEach(pic=>{
+  if(pic.closest('.hero'))return;
   const src=pic.querySelector('source[type="image/avif"]');
   const webp=pic.querySelector('source[type="image/webp"]');
   const img=pic.querySelector('img');
