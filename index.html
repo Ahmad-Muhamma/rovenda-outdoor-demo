@@ -269,6 +269,28 @@ footer p{font-size:14.5px;line-height:1.9;color:#A9B2A7;margin-top:16px;max-widt
 img.fadeimg{opacity:0;transition:opacity .45s}
 img.fadeimg.ld{opacity:1}
 picture{display:contents}
+
+/* marquee */
+.marquee{background:var(--ink);color:#8C9A8E;overflow:hidden;padding:14px 0;border-top:1px solid rgba(237,230,214,.08)}
+.mtrack{display:flex;gap:34px;white-space:nowrap;width:max-content;animation:slide 34s linear infinite}
+.mtrack span{font-family:'Marcellus',serif;font-size:12.5px;letter-spacing:.34em;color:#B9A47C}
+.mtrack i{color:#4C5A4E;font-style:normal;font-size:11px;align-self:center}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* feature band */
+.band{background:linear-gradient(180deg,#F2EBDD,#F8F4EC);padding:96px 0}
+.bandwrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.bandmedia{border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+.bandmedia img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.bandtext .eyebrow{font-family:'Marcellus',serif;letter-spacing:.3em;font-size:11.5px;color:var(--brass);margin-bottom:14px}
+.bandtext h2{font-size:clamp(27px,3.4vw,42px);line-height:1.28;margin-bottom:16px}
+.bandtext h2 em{font-style:normal;color:var(--brass)}
+.bandtext p{color:#42504A;font-size:15.5px;line-height:1.95;max-width:52ch}
+.bandlist{display:grid;gap:14px;margin:26px 0 28px}
+.bandlist div{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid rgba(15,26,21,.09);padding-bottom:12px}
+.bandlist b{font-size:15px;min-width:120px}
+.bandlist span{font-size:13.5px;color:var(--muted)}
+@media(max-width:900px){.bandwrap{grid-template-columns:1fr;gap:28px}.band{padding:64px 0}.bandmedia img{aspect-ratio:16/11}.bandlist b{min-width:104px}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
 /* ---------- responsive ---------- */
@@ -378,6 +400,7 @@ footer .cols{grid-template-columns:1fr;gap:26px}
 <div><b>تسليمات موثقة</b><span>الشيخ زايد · 6 أكتوبر · التجمع الخامس</span></div>
 <div><b>طلب بضغطة واحدة</b><span>الأوردر يوصل واتساب جاهز بالإجمالي</span></div>
 </div></div>
+<div class="marquee" aria-hidden="true"><div class="mtrack"><span>ROVENDA OUTDOOR</span><i>✦</i><span>PREMIUM OUTDOOR LIVING</span><i>✦</i><span>ROVENDA OUTDOOR</span><i>✦</i><span>PREMIUM OUTDOOR LIVING</span><i>✦</i><span>ROVENDA OUTDOOR</span><i>✦</i><span>PREMIUM OUTDOOR LIVING</span><i>✦</i><span>ROVENDA OUTDOOR</span><i>✦</i><span>PREMIUM OUTDOOR LIVING</span><i>✦</i></div></div>
 <section id="cats"><div class="wrap">
 <div class="sec-head reveal"><div class="eyebrow">COLLECTIONS</div><h2>تسوق حسب الفئة</h2><p>اضغط أي فئة وهيتفلتر الكتالوج تحت على طول.</p></div>
 <div class="cats">
@@ -397,6 +420,7 @@ footer .cols{grid-template-columns:1fr;gap:26px}
 <div class="grid" id="grid"></div>
 <p id="none" class="empty" style="display:none">مفيش أصناف مطابقة في العينة دي — اسألنا واتساب عن المتاح في الفئة دي.<br><a class="btn btn-wa" target="_blank" href="https://wa.me/201288118186?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD">اسأل واتساب</a></p>
 </div></section>
+<section id="story" class="band"><div class="wrap bandwrap"><div class="bandmedia"><picture><source type="image/avif" srcset="img/cat-corner.avif"><source type="image/webp" srcset="img/cat-corner.webp"><img src="img/cat-corner.jpg" alt="ركنة روفيندا في حديقة" width="600" height="450" loading="lazy" decoding="async"></picture></div><div class="bandtext reveal"><div class="eyebrow">THE ROVENDA STANDARD</div><h2>أكثر من أثاث… <em>مساحة بتعيش فيها</em></h2><p>كل قطعة بنختارها على أساس إنها تقعد في الشمس والمطر سنين، وتفضل بشكلها الأول. راتان ودوبار معالج، هيكل معدن ثابت، ووسائد قابلة للغسل — تفاصيل صغيرة بتفرق كل يوم.</p><div class="bandlist"><div><b>خامات خارجية</b><span>معالجة ضد الشمس والرطوبة</span></div><div><b>مقاسات مدروسة</b><span>من بلكونة صغيرة لحد فيلا كاملة</span></div><div><b>سعر معلن</b><span>تعرف الإجمالي قبل ما تطلب</span></div></div><a class="btn btn-gold" href="#shop">شوف الكتالوج كله</a></div></div></section>
 <section id="deliveries" class="dark"><div class="wrap">
 <div class="sec-head reveal"><div class="eyebrow">DELIVERED WITH CARE</div><h2>تسليمات حقيقية لعملائنا</h2><p style="color:#cfd8ea">أطقم Rovenda وصلت واتركبت في بيوت عملائنا في:</p></div>
 <div class="deliv">
