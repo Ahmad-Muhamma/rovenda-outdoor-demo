@@ -220,15 +220,15 @@ footer p{font-size:14.5px;line-height:1.9;color:#A9B2A7;margin-top:16px;max-widt
 .drawer{position:fixed;inset:0;z-index:100;visibility:hidden;opacity:0;transition:opacity .3s var(--ease),visibility .3s}
 .drawer.open{visibility:visible;opacity:1}
 .drawer .shade{position:absolute;inset:0;background:rgba(9,17,13,.5);backdrop-filter:blur(3px)}
-.panel{position:absolute;inset-inline-start:0;top:0;bottom:0;width:min(430px,100%);background:var(--paper);display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .35s var(--ease);box-shadow:var(--shadow)}
+.panel{position:absolute;inset-inline-start:0;top:0;bottom:0;width:min(430px,100%);background:var(--paper);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .44s var(--ease);box-shadow:var(--shadow)}
 .drawer.open .panel{transform:none}
-[dir=rtl] .panel{inset-inline-start:0;transform:translateX(-100%)}
+[dir=rtl] .panel{inset-inline-start:0;transform:translateX(100%)}
 [dir=rtl] .drawer.open .panel{transform:none}
 .panel header{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line)}
 .panel header h3{font-size:18px}
 .panel header button{border:0;background:var(--sand);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px;color:var(--ink)}
 .panel .items{flex:1;overflow:auto;padding:18px 24px}
-.citem{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(15,26,21,.07)}
+.citem{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(15,26,21,.07);animation:citemIn .45s var(--ease) both}
 .citem img{width:74px;height:74px;object-fit:cover;border-radius:12px;background:var(--sand)}
 .citem h4{font-size:14.5px;line-height:1.5}
 .citem .cp{font-size:13px;color:var(--muted);margin-top:4px}
@@ -292,7 +292,86 @@ picture{display:contents}
 .bandlist span{font-size:13.5px;color:var(--muted)}
 @media(max-width:900px){.bandwrap{grid-template-columns:1fr;gap:28px}.band{padding:64px 0}.bandmedia img{aspect-ratio:16/11}.bandlist b{min-width:104px}}
 
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* ---------- motion layer ---------- */
+@keyframes kb{from{scale:1.05}to{scale:1.135}}
+.hero img.bg{scale:1.05;transform-origin:58% 52%;animation:kb 26s ease-in-out infinite alternate;will-change:scale,translate}
+.hero .cue{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:7px;color:#E7C98C;opacity:.9}
+.hero .cue i{width:22px;height:36px;border:1.5px solid rgba(231,201,140,.6);border-radius:14px;position:relative;display:block}
+.hero .cue i::after{content:'';position:absolute;left:50%;top:7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold);animation:cue 1.9s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}28%{opacity:1}72%{opacity:1;transform:translateY(13px)}100%{opacity:0;transform:translateY(15px)}}
+.hero h1 .hl{display:block}
+.hero .eyebrow,.hero .hl,.hero p,.hero .cta{opacity:0;animation:heroUp .95s var(--ease) forwards}
+.hero .eyebrow{animation-delay:.12s}
+.hero .hl:nth-child(1){animation-delay:.26s}
+.hero .hl:nth-child(2){animation-delay:.4s}
+.hero p{animation-delay:.54s}
+.hero .cta{animation-delay:.68s}
+@keyframes heroUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* card motion */
+.card .ph img{transition:transform .75s var(--ease)}
+.card:hover .ph img{transform:scale(1.07)}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(15,26,21,.15)}
+.cats .cat:nth-child(2),.steps .step:nth-child(2),.deliv .dcard:nth-child(2){transition-delay:.08s}
+.cats .cat:nth-child(3),.steps .step:nth-child(3),.deliv .dcard:nth-child(3){transition-delay:.16s}
+.cats .cat:nth-child(4),.steps .step:nth-child(4){transition-delay:.24s}
+.cats .cat:nth-child(5){transition-delay:.32s}
+.sec-head .eyebrow,.sec-head h2,.sec-head p{transform:translateY(12px);transition:transform .8s var(--ease)}
+.sec-head.in .eyebrow,.sec-head.in h2,.sec-head.in p{transform:none}
+.sec-head.in h2{transition-delay:.06s}
+.sec-head.in p{transition-delay:.12s}
+
+/* fly to cart + count bump */
+.fly{position:fixed;z-index:200;border-radius:14px;object-fit:cover;pointer-events:none;box-shadow:0 14px 34px rgba(0,0,0,.28);will-change:transform,opacity}
+@keyframes bump{0%{transform:scale(1)}34%{transform:scale(1.42)}100%{transform:scale(1)}}
+.count.bump{animation:bump .52s var(--ease)}
+.cartbtn.bump{animation:cartPulse .6s var(--ease)}
+@keyframes cartPulse{0%{box-shadow:0 0 0 0 rgba(201,165,102,.5)}100%{box-shadow:0 0 0 15px rgba(201,165,102,0)}}
+
+/* drawer + sheet motion */
+@keyframes citemIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.lbsheet{transform:translateY(18px) scale(.985);transition:transform .42s var(--ease)}
+.lightbox.open .lbsheet{transform:none}
+.lightbox img{transition:opacity .3s ease,transform .55s var(--ease)}
+.lightbox img.swap{opacity:0;transform:scale(1.03)}
+#cartTotal{display:inline-block}
+
+/* stats counters */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 2px;border-top:1px solid rgba(15,26,21,.1);padding-top:22px}
+.stats b{display:block;font-family:'Marcellus',serif;font-size:clamp(26px,3vw,38px);line-height:1;color:var(--ink)}
+.stats span{font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* lookbook */
+.lookbook{background:var(--ink);color:#EFE7D6;padding:96px 0}
+.lookbook .sec-head h2{color:#F8F4EC}
+.lookbook .sec-head p{color:#B9C0B4}
+.lookbook .sec-head .eyebrow{color:var(--gold)}
+.lookwrap{position:relative}
+.looktrack{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 18px;cursor:grab;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.looktrack::-webkit-scrollbar{display:none}
+.looktrack.drag{cursor:grabbing;scroll-snap-type:none}
+.lookslide{position:relative;flex:0 0 clamp(238px,31vw,360px);scroll-snap-align:center;border:0;padding:0;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:#1A2A22;cursor:pointer}
+.lookslide img{width:100%;height:100%;object-fit:cover;transition:transform .85s var(--ease)}
+.lookslide:hover img{transform:scale(1.06)}
+.lookslide::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,14,10,.88),rgba(6,14,10,0) 58%)}
+.lookslide .cap{position:absolute;inset-inline:18px;bottom:16px;z-index:2;text-align:start}
+.lookslide .cap small{display:block;font-family:'Marcellus',serif;font-size:9.5px;letter-spacing:.28em;color:var(--gold);margin-bottom:5px}
+.lookslide .cap strong{font-size:16px;color:#fff;line-height:1.4}
+.lookbar{height:3px;background:rgba(237,230,214,.18);border-radius:99px;overflow:hidden;margin-top:4px}
+.lookbar i{display:block;height:100%;width:100%;background:var(--gold);border-radius:99px;transform:scaleX(.14);transform-origin:right;transition:transform .18s linear}
+.looknav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(12,22,17,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer;backdrop-filter:blur(6px);z-index:3}
+.looknav.prev{inset-inline-start:-8px}
+.looknav.next{inset-inline-end:-8px}
+.looknav:hover{background:rgba(12,22,17,.8)}
+@media(max-width:900px){.stats{gap:10px}.stats b{font-size:26px}}
+@media(max-width:760px){.looknav{display:none}.lookslide{flex:0 0 78%}.lookbook{padding:64px 0}.stats span{font-size:11.5px}}
+@media(max-width:760px){
+.cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:2px 18px 10px;margin:0 -18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cats::-webkit-scrollbar{display:none}
+.cats .cat{flex:0 0 68%;scroll-snap-align:center;grid-column:auto!important;aspect-ratio:4/5}
+}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero .eyebrow,.hero .hl,.hero p,.hero .cta{opacity:1!important;transform:none!important}.hero img.bg{scale:1.05!important;translate:none!important}.hero .cue i::after{animation:none}.sec-head .eyebrow,.sec-head h2,.sec-head p{transform:none}}
 
 /* ---------- responsive ---------- */
 @media(max-width:1199px){
@@ -388,13 +467,13 @@ footer .cols{grid-template-columns:1fr;gap:26px}
 <picture><source media="(max-width:700px)" type="image/avif" srcset="img/hero-m.avif"><source media="(max-width:700px)" type="image/webp" srcset="img/hero-m.webp"><source media="(max-width:700px)" type="image/jpeg" srcset="img/hero-m.jpg"><source type="image/avif" srcset="img/hero-800.avif 800w, img/hero-1200.avif 1200w" sizes="100vw"><source type="image/webp" srcset="img/hero-800.webp 800w, img/hero-1200.webp 1200w" sizes="100vw"><img class="bg" src="img/hero-1200.jpg" srcset="img/hero-800.jpg 800w, img/hero-1200.jpg 1200w" sizes="100vw" width="1200" height="675" alt="أثاث خارجي فاخر Rovenda" fetchpriority="high" decoding="async"></picture>
 <div class="wrap">
 <div class="eyebrow">WHERE LUXURY MEETS OUTDOOR COMFORT</div>
-<h1>فخامة تليق بحديقتك…<br>وراحة تدوم <em>طول الموسم</em></h1>
+<h1><span class="hl">فخامة تليق بحديقتك…</span><span class="hl">وراحة تدوم <em>طول الموسم</em></span></h1>
 <p>أطقم جلوس وركنات وسفرات خارجية ومرجيحات بتصميمات راقية وخامات تتحمل الشمس والعوامل الجوية. اختار طقمك، ضيفه للسلة، وابعت الأوردر واتساب في ضغطة واحدة.</p>
 <div class="cta">
 <a class="btn btn-gold" href="#shop">تصفح الكتالوج والأسعار</a>
 <a class="btn btn-wa" target="_blank" href="https://wa.me/201288118186?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A3%D8%B7%D9%82%D9%85%20Rovenda%20Outdoor">اطلب واتساب الآن</a>
 </div>
-</div></div>
+</div><a class="cue" href="#cats" aria-label="انزل للفئات"><i></i></a></div>
 <div class="trust"><div class="wrap">
 <div><b>تصميمات فاخرة</b><span>راتان ومعدن وخشب بتشطيب راقي</span></div>
 <div><b>أسعار معلنة</b><span>سعر كل طقم واضح قبل ما تطلب</span></div>
@@ -421,7 +500,15 @@ footer .cols{grid-template-columns:1fr;gap:26px}
 <div class="grid" id="grid"></div>
 <p id="none" class="empty" style="display:none">مفيش أصناف مطابقة في العينة دي — اسألنا واتساب عن المتاح في الفئة دي.<br><a class="btn btn-wa" target="_blank" href="https://wa.me/201288118186?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD">اسأل واتساب</a></p>
 </div></section>
-<section id="story" class="band"><div class="wrap bandwrap"><div class="bandmedia"><picture><source type="image/avif" srcset="img/cat-corner.avif"><source type="image/webp" srcset="img/cat-corner.webp"><img src="img/cat-corner.jpg" alt="ركنة روفيندا في حديقة" width="600" height="450" loading="lazy" decoding="async"></picture></div><div class="bandtext reveal"><div class="eyebrow">THE ROVENDA STANDARD</div><h2>أكثر من أثاث… <em>مساحة بتعيش فيها</em></h2><p>كل قطعة بنختارها على أساس إنها تقعد في الشمس والمطر سنين، وتفضل بشكلها الأول. راتان ودوبار معالج، هيكل معدن ثابت، ووسائد قابلة للغسل — تفاصيل صغيرة بتفرق كل يوم.</p><div class="bandlist"><div><b>خامات خارجية</b><span>معالجة ضد الشمس والرطوبة</span></div><div><b>مقاسات مدروسة</b><span>من بلكونة صغيرة لحد فيلا كاملة</span></div><div><b>سعر معلن</b><span>تعرف الإجمالي قبل ما تطلب</span></div></div><a class="btn btn-gold" href="#shop">شوف الكتالوج كله</a></div></div></section>
+<section id="lookbook" class="lookbook"><div class="wrap">
+<div class="sec-head reveal"><div class="eyebrow">THE LOOKBOOK</div><h2>لمحات من مجموعات روفيندا</h2><p>اسحب بالماوس أو بصباعك — وكل لمحة بتفتح تفاصيل الطقم.</p></div>
+<div class="lookwrap">
+<button class="looknav prev" id="lookPrev" type="button" aria-label="اللمحة السابقة">›</button>
+<button class="looknav next" id="lookNext" type="button" aria-label="اللمحة التالية">‹</button>
+<div class="looktrack" id="looktrack" role="region" aria-label="معرض لمحات أفقي"></div>
+<div class="lookbar" aria-hidden="true"><i id="lookfill"></i></div>
+</div></div></section>
+<section id="story" class="band"><div class="wrap bandwrap"><div class="bandmedia"><picture><source type="image/avif" srcset="img/cat-corner.avif"><source type="image/webp" srcset="img/cat-corner.webp"><img src="img/cat-corner.jpg" alt="ركنة روفيندا في حديقة" width="600" height="450" loading="lazy" decoding="async"></picture></div><div class="bandtext reveal"><div class="eyebrow">THE ROVENDA STANDARD</div><h2>أكثر من أثاث… <em>مساحة بتعيش فيها</em></h2><p>كل قطعة بنختارها على أساس إنها تقعد في الشمس والمطر سنين، وتفضل بشكلها الأول. راتان ودوبار معالج، هيكل معدن ثابت، ووسائد قابلة للغسل — تفاصيل صغيرة بتفرق كل يوم.</p><div class="bandlist"><div><b>خامات خارجية</b><span>معالجة ضد الشمس والرطوبة</span></div><div><b>مقاسات مدروسة</b><span>من بلكونة صغيرة لحد فيلا كاملة</span></div><div><b>سعر معلن</b><span>تعرف الإجمالي قبل ما تطلب</span></div></div><div class="stats reveal"><div><b data-count="10">10</b><span>صنف بأسعاره المعلنة</span></div><div><b data-count="5">5</b><span>فئات خارجية</span></div><div><b data-count="3">3</b><span>مناطق تسليم موثقة</span></div></div><a class="btn btn-gold" href="#shop">شوف الكتالوج كله</a></div></div></section>
 <section id="deliveries" class="dark"><div class="wrap">
 <div class="sec-head reveal"><div class="eyebrow">DELIVERED WITH CARE</div><h2>تسليمات حقيقية لعملائنا</h2><p style="color:#cfd8ea">أطقم Rovenda وصلت واتركبت في بيوت عملائنا في:</p></div>
 <div class="deliv">
@@ -502,6 +589,7 @@ footer .cols{grid-template-columns:1fr;gap:26px}
 </div>
 <div class="toast" id="toast"></div>
 <script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
 let WA='201288118186';
 const CATS={all:'الكل',sets:'أطقم جلوس',corner:'ركنات',dining:'سفرات خارجية',swing:'مرجيحات',umbrella:'شمسيات'};
 let PRODUCTS=[
@@ -548,20 +636,20 @@ function render(){
  '<div class="specs"><span>'+p.seats+' أفراد</span><span>'+CATS[p.cat]+'</span></div>'+
  '<div class="price">'+fmt(p.price)+' <small>جنيه</small></div>'+
  '<div class="qtyrow"><div class="qty"><button onclick="chg('+p.id+',-1)">−</button><output id="q'+p.id+'">'+(qtys[p.id]||1)+'</output><button onclick="chg('+p.id+',1)">+</button></div>'+
- '<button class="addbtn" onclick="addCart('+p.id+')">ضيف للسلة</button></div>'+
+ '<button class="addbtn" onclick="addCart('+p.id+',this)">ضيف للسلة</button></div>'+
  '<button class="orderbtn" onclick="orderOne('+p.id+')">اطلب الآن واتساب</button></div></article>').join('');
  hookImgs(document.getElementById('grid'));
 }
 function chg(id,d){qtys[id]=Math.max(1,(qtys[id]||1)+d);document.getElementById('q'+id).textContent=qtys[id]}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
-function addCart(id){cart[id]=(cart[id]||0)+(qtys[id]||1);updateCart();toast('اتضاف للسلة ✅');openCart()}
+function addCart(id,btn){cart[id]=(cart[id]||0)+(qtys[id]||1);updateCart();const im=btn&&btn.closest?btn.closest('.card').querySelector('.ph img'):null;flyToCart(im,()=>{toast('اتضاف للسلة ✅');openCart()})}
 function updateCart(){
  const ids=Object.keys(cart);
  document.getElementById('cartCount').textContent=ids.reduce((a,id)=>a+cart[id],0);
  const box=document.getElementById('cartItems');
  if(!ids.length){box.innerHTML='<div class="empty">السلة فاضية لسه 🛋️<br>تصفح الكتالوج وضيف الطقم اللي يعجبك.</div>'}
- else box.innerHTML=ids.map(id=>{const p=PRODUCTS.find(x=>x.id==id);return '<div class="citem"><img loading="lazy" decoding="async" src="'+p.img+'" alt=""><div style="flex:1"><h4>'+p.name+'</h4><div class="cp">'+fmt(p.price)+' جنيه × '+cart[id]+' = '+fmt(p.price*cart[id])+' جنيه</div><div class="qty" style="margin-top:8px;width:max-content"><button onclick="cartChg('+id+',-1)">−</button><output>'+cart[id]+'</output><button onclick="cartChg('+id+',1)">+</button></div></div><button class="rm" onclick="cartChg('+id+',-999)">حذف</button></div>'}).join('');
- document.getElementById('cartTotal').textContent=fmt(ids.reduce((a,id)=>a+PRODUCTS.find(x=>x.id==id).price*cart[id],0))+' جنيه';
+ else box.innerHTML=ids.map((id,i)=>{const p=PRODUCTS.find(x=>x.id==id);return '<div class="citem" style="animation-delay:'+(i*55)+'ms"><img loading="lazy" decoding="async" src="'+p.img+'" alt=""><div style="flex:1"><h4>'+p.name+'</h4><div class="cp">'+fmt(p.price)+' جنيه × '+cart[id]+' = '+fmt(p.price*cart[id])+' جنيه</div><div class="qty" style="margin-top:8px;width:max-content"><button onclick="cartChg('+id+',-1)">−</button><output>'+cart[id]+'</output><button onclick="cartChg('+id+',1)">+</button></div></div><button class="rm" onclick="cartChg('+id+',-999)">حذف</button></div>'}).join('');
+ tweenNum(document.getElementById('cartTotal'),ids.reduce((a,id)=>a+PRODUCTS.find(x=>x.id==id).price*cart[id],0),650,v=>fmt(Math.round(v))+' جنيه');
  saveCart();
 }
 function cartChg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];updateCart()}
@@ -586,13 +674,12 @@ function sendOrder(){
 let lbId=null;
 let lbQ=1;
 function openLB(id){const p=PRODUCTS.find(x=>x.id===id);lbId=id;lbQ=qtys[id]||1;
- document.getElementById('lbImg').src=p.img;
- document.getElementById('lbImg').alt=p.name;
+ setLBImage(p.img,p.name);
  document.getElementById('lbCat').textContent=LAT[p.cat]||'';
  document.getElementById('lbName').textContent=p.name;
  document.getElementById('lbDesc').textContent=p.desc||'';
  document.getElementById('lbSpecs').innerHTML='<span>'+p.seats+' أفراد</span><span>'+CATS[p.cat]+'</span>';
- document.getElementById('lbPrice').textContent=fmt(p.price);
+ tweenNum(document.getElementById('lbPrice'),p.price,560,v=>fmt(Math.round(v)));
  document.getElementById('lbQty').textContent=lbQ;
  const multi=(visibleIds.length>1);
  document.getElementById('lbPrev').hidden=!multi;
@@ -601,7 +688,7 @@ function openLB(id){const p=PRODUCTS.find(x=>x.id===id);lbId=id;lbQ=qtys[id]||1;
  document.body.style.overflow='hidden';
 }
 function lbQty(d){lbQ=Math.max(1,lbQ+d);document.getElementById('lbQty').textContent=lbQ}
-function lbAddCart(){const p=PRODUCTS.find(x=>x.id===lbId);cart[lbId]=(cart[lbId]||0)+lbQ;closeLB();updateCart();toast('اتضاف للسلة');openCart()}
+function lbAddCart(){const p=PRODUCTS.find(x=>x.id===lbId);cart[lbId]=(cart[lbId]||0)+lbQ;const im=document.getElementById('lbImg');closeLB();updateCart();flyToCart(im,()=>{toast('اتضاف للسلة');openCart()})}
 function lbNav(d){
  if(!document.getElementById('lightbox').classList.contains('open'))return;
  let ids=(visibleIds&&visibleIds.length)?visibleIds:PRODUCTS.map(p=>p.id);
@@ -1002,6 +1089,137 @@ function saveSettings(e){
 loadAdminData();restoreCart();applySettings();render();updateCart();setPfPreview(DEFAULT_IMG[1]);
 if(location.hash==='#admin')openAdmin();
 window.addEventListener('hashchange',()=>{if(location.hash==='#admin')openAdmin()});
+
+/* ---------- motion: tween, fly-to-cart, parallax, counters, lookbook ---------- */
+function tweenNum(el,to,ms,format){
+ if(!el)return;
+ const from=Number(el.dataset.v||0);
+ el.dataset.v=to;
+ if(RM.matches||!ms){el.textContent=format(to);return}
+ const tok=String(performance.now());el.dataset.tok=tok;
+ const t0=performance.now();
+ (function step(t){
+  if(el.dataset.tok!=tok)return;
+  const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);
+  el.textContent=format(from+(to-from)*e);
+  if(k<1)requestAnimationFrame(step);
+ })(t0);
+}
+function bumpCart(){
+ const c=document.getElementById('cartCount'),b=document.querySelector('.cartbtn');
+ [c,b].forEach(el=>{if(!el)return;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')});
+}
+function flyToCart(img,done){
+ const cb=typeof done==='function'?done:function(){};
+ const btn=document.querySelector('.cartbtn');
+ if(!img||!btn||RM.matches){bumpCart();cb();return}
+ let r;try{r=img.getBoundingClientRect()}catch(e){bumpCart();cb();return}
+ if(!r.width||!r.height){bumpCart();cb();return}
+ const b=btn.getBoundingClientRect();
+ const size=Math.min(72,Math.max(48,r.width*0.45));
+ const el=document.createElement('img');
+ el.className='fly';el.alt='';el.src=img.currentSrc||img.src;
+ el.style.left=r.left+'px';el.style.top=r.top+'px';el.style.width=size+'px';el.style.height=size+'px';
+ document.body.appendChild(el);
+ const dx=(b.left+b.width/2)-(r.left+size/2), dy=(b.top+b.height/2)-(r.top+size/2);
+ let anim;
+ try{
+  anim=el.animate([
+   {transform:'translate3d(0,0,0) scale(1)',opacity:1,borderRadius:'14px'},
+   {transform:'translate3d('+(dx*0.55)+'px,'+(dy*0.3-70)+'px,0) scale(.6)',opacity:1,borderRadius:'20px',offset:.55},
+   {transform:'translate3d('+dx+'px,'+dy+'px,0) scale(.12)',opacity:0,borderRadius:'50%'}
+  ],{duration:760,easing:'cubic-bezier(.45,0,.55,1)'});
+ }catch(e){el.remove();bumpCart();cb();return}
+ let fired=false;
+ const finish=()=>{if(fired)return;fired=true;try{el.remove()}catch(e){}bumpCart();cb()};
+ anim.onfinish=finish;
+ anim.oncancel=()=>{try{el.remove()}catch(e){}};
+ setTimeout(finish,920);
+}
+function setLBImage(src,alt){
+ const img=document.getElementById('lbImg');
+ if(!img)return;
+ if(RM.matches||(img.getAttribute('src')||'')===src){img.src=src;img.alt=alt;return}
+ img.classList.add('swap');
+ const pre=new Image();pre.src=src;
+ const apply=()=>{img.src=src;img.alt=alt;requestAnimationFrame(()=>requestAnimationFrame(()=>img.classList.remove('swap')))};
+ if(pre.decode){pre.decode().then(apply,apply)}else{pre.onload=apply;pre.onerror=apply}
+}
+/* hero: small-amplitude parallax on top of the ken burns scale */
+(function(){
+ const img=document.querySelector('.hero img.bg');
+ if(!img)return;
+ let raf=0;
+ function upd(){
+  raf=0;
+  if(RM.matches){img.style.translate='';return}
+  const y=Math.min(window.scrollY||0,window.innerHeight);
+  img.style.translate='0 '+(y*0.09).toFixed(2)+'px';
+ }
+ function onScroll(){if(!raf)raf=requestAnimationFrame(upd)}
+ addEventListener('scroll',onScroll,{passive:true});
+ addEventListener('resize',onScroll,{passive:true});
+ RM.addEventListener&&RM.addEventListener('change',upd);
+ upd();
+})();
+/* counters: run once when the strip enters view */
+(function(){
+ const els=[].slice.call(document.querySelectorAll('[data-count]'));
+ if(!els.length)return;
+ function run(el){
+  const to=Number(el.dataset.count||0);
+  if(RM.matches){el.textContent=to;return}
+  const t0=performance.now(),dur=1250;
+  (function step(t){
+   const k=Math.min(1,(t-t0)/dur);
+   el.textContent=Math.round(to*(1-Math.pow(1-k,3)));
+   if(k<1)requestAnimationFrame(step);
+  })(t0);
+ }
+ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io2.unobserve(e.target)}}),{threshold:.4});
+ els.forEach(e=>io2.observe(e));
+})();
+/* lookbook: drag / swipe gallery with a scroll progress bar */
+(function(){
+ const track=document.getElementById('looktrack');
+ if(!track)return;
+ const fill=document.getElementById('lookfill');
+ const rtl=getComputedStyle(track).direction==='rtl',dir=rtl?-1:1;
+ const ids=[1,2,3,4,5,6,7,9,10];
+ track.innerHTML=ids.map(id=>{
+  const p=PRODUCTS.find(x=>x.id===id);
+  if(!p)return '';
+  return '<button class="lookslide" type="button" onclick="openLB('+p.id+')">'+picHTML(p)+
+   '<span class="cap"><small>'+(LAT[p.cat]||'')+'</small><strong>'+p.name+'</strong></span></button>';
+ }).join('');
+ hookImgs(track);
+ let down=false,sx=0,sl=0,moved=0;
+ track.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'||e.button!==0)return;
+  down=true;moved=0;sx=e.clientX;sl=track.scrollLeft;track.classList.add('drag');
+  try{track.setPointerCapture(e.pointerId)}catch(err){}
+ });
+ track.addEventListener('pointermove',e=>{
+  if(!down)return;
+  const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));
+  track.scrollLeft=sl-dx*dir;
+ });
+ ['pointerup','pointercancel','pointerleave'].forEach(t=>track.addEventListener(t,()=>{
+  if(!down)return;down=false;track.classList.remove('drag');
+ }));
+ track.addEventListener('click',e=>{if(moved>8){e.preventDefault();e.stopPropagation();moved=0}},true);
+ function upd(){
+  const max=Math.abs(track.scrollWidth-track.clientWidth);
+  const p=max>0?Math.min(1,Math.abs(track.scrollLeft)/max):0;
+  if(fill)fill.style.transform='scaleX('+(0.14+0.86*p).toFixed(3)+')';
+ }
+ let sraf=0;
+ track.addEventListener('scroll',()=>{if(!sraf)sraf=requestAnimationFrame(()=>{sraf=0;upd()})},{passive:true});
+ const prev=document.getElementById('lookPrev'),next=document.getElementById('lookNext');
+ if(next)next.onclick=()=>track.scrollBy({left:dir*380,behavior:RM.matches?'auto':'smooth'});
+ if(prev)prev.onclick=()=>track.scrollBy({left:-dir*380,behavior:RM.matches?'auto':'smooth'});
+ upd();
+})();
 </script>
 
 </body>
