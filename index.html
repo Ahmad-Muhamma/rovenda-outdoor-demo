@@ -371,6 +371,23 @@ picture{display:contents}
 .cats .cat{flex:0 0 68%;scroll-snap-align:center;grid-column:auto!important;aspect-ratio:4/5}
 }
 
+/* ---------- video motion ---------- */
+.lookbook{position:relative;overflow:hidden}
+.lookbook .amb{position:absolute;inset:0;z-index:0;pointer-events:none}
+.lookbook .amb video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;filter:saturate(.92) brightness(.62)}
+.lookbook .amb video.on{opacity:.42}
+.lookbook>.wrap{position:relative;z-index:1}
+.dark{position:relative;overflow:hidden}
+.dark::before{content:'';position:absolute;inset:-12%;background:url(img/cat-dining.jpg) center/cover no-repeat;opacity:.09;pointer-events:none;animation:drift 46s ease-in-out infinite alternate}
+.dark>.wrap{position:relative;z-index:1}
+@keyframes drift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.13) translate3d(-1.6%,-1.2%,0)}}
+.hero .bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;z-index:1;pointer-events:none}
+.hero .bgvid.on{opacity:1}
+.ph .cvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
+.ph .cvid.on{opacity:1}
+.bandmedia{position:relative}
+.bandmedia .bvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.bandmedia .bvid.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero .eyebrow,.hero .hl,.hero p,.hero .cta{opacity:1!important;transform:none!important}.hero img.bg{scale:1.05!important;translate:none!important}.hero .cue i::after{animation:none}.sec-head .eyebrow,.sec-head h2,.sec-head p{transform:none}}
 
 /* ---------- responsive ---------- */
@@ -465,6 +482,7 @@ footer .cols{grid-template-columns:1fr;gap:26px}
 </nav></header>
 <div class="hero" id="home" style="--lqip:url(&quot;data:image/webp;base64,UklGRk4BAABXRUJQVlA4IEIBAABwBwCdASooABYAPulwrFEpJqQiqrgIASAdCWIAuzM5p2OloaTBr5xxsIgm8azzvM+L95x4888asmUZi2JD+EsjdBgyAADia17GVfvIzpvMyY//gXiYypd01h3dCbv0OFTmIW771/N2/uqF6/7mGVMvPuk4oF4vw3gbWAxGmI5C0P69CNT5De5+fAqc5fVrOT5xu8J/pDjV8J9JdHyhL0te88T4Ugz6f8Rc7CP/kzN3bmop1QKSJZWkliF0btfwpw002rJcfcq5RwFNPLruf5Uf75QnrXiPx20LlFj8OS6X5T66x0w67v2DLRGWOLb2ZAb40YrapBL4AMoP8TbbtwCQ89BGq8IlDyFCxrBG9OS3zW3XZbHQVx1gqNCq01Rhle/9R49zRuxVJn2PuB1YVpqmVq7i2ydAEDTzLBAtIgm5CEAA&quot;)">
 <picture><source media="(max-width:700px)" type="image/avif" srcset="img/hero-m.avif"><source media="(max-width:700px)" type="image/webp" srcset="img/hero-m.webp"><source media="(max-width:700px)" type="image/jpeg" srcset="img/hero-m.jpg"><source type="image/avif" srcset="img/hero-800.avif 800w, img/hero-1200.avif 1200w" sizes="100vw"><source type="image/webp" srcset="img/hero-800.webp 800w, img/hero-1200.webp 1200w" sizes="100vw"><img class="bg" src="img/hero-1200.jpg" srcset="img/hero-800.jpg 800w, img/hero-1200.jpg 1200w" sizes="100vw" width="1200" height="675" alt="أثاث خارجي فاخر Rovenda" fetchpriority="high" decoding="async"></picture>
+<video class="bgvid" muted loop playsinline preload="none" data-src="vid/hero-loop.mp4" data-src-m="vid/hero-m-loop.mp4" aria-hidden="true" tabindex="-1"></video>
 <div class="wrap">
 <div class="eyebrow">WHERE LUXURY MEETS OUTDOOR COMFORT</div>
 <h1><span class="hl">فخامة تليق بحديقتك…</span><span class="hl">وراحة تدوم <em>طول الموسم</em></span></h1>
@@ -500,7 +518,7 @@ footer .cols{grid-template-columns:1fr;gap:26px}
 <div class="grid" id="grid"></div>
 <p id="none" class="empty" style="display:none">مفيش أصناف مطابقة في العينة دي — اسألنا واتساب عن المتاح في الفئة دي.<br><a class="btn btn-wa" target="_blank" href="https://wa.me/201288118186?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD">اسأل واتساب</a></p>
 </div></section>
-<section id="lookbook" class="lookbook"><div class="wrap">
+<section id="lookbook" class="lookbook"><div class="amb"><video class="bvid" muted loop playsinline preload="none" data-src="vid/hero-loop.mp4" data-src-m="vid/hero-m-loop.mp4" aria-hidden="true" tabindex="-1"></video></div><div class="wrap">
 <div class="sec-head reveal"><div class="eyebrow">THE LOOKBOOK</div><h2>لمحات من مجموعات روفيندا</h2><p>اسحب بالماوس أو بصباعك — وكل لمحة بتفتح تفاصيل الطقم.</p></div>
 <div class="lookwrap">
 <button class="looknav prev" id="lookPrev" type="button" aria-label="اللمحة السابقة">›</button>
@@ -508,7 +526,7 @@ footer .cols{grid-template-columns:1fr;gap:26px}
 <div class="looktrack" id="looktrack" role="region" aria-label="معرض لمحات أفقي"></div>
 <div class="lookbar" aria-hidden="true"><i id="lookfill"></i></div>
 </div></div></section>
-<section id="story" class="band"><div class="wrap bandwrap"><div class="bandmedia"><picture><source type="image/avif" srcset="img/cat-corner.avif"><source type="image/webp" srcset="img/cat-corner.webp"><img src="img/cat-corner.jpg" alt="ركنة روفيندا في حديقة" width="600" height="450" loading="lazy" decoding="async"></picture></div><div class="bandtext reveal"><div class="eyebrow">THE ROVENDA STANDARD</div><h2>أكثر من أثاث… <em>مساحة بتعيش فيها</em></h2><p>كل قطعة بنختارها على أساس إنها تقعد في الشمس والمطر سنين، وتفضل بشكلها الأول. راتان ودوبار معالج، هيكل معدن ثابت، ووسائد قابلة للغسل — تفاصيل صغيرة بتفرق كل يوم.</p><div class="bandlist"><div><b>خامات خارجية</b><span>معالجة ضد الشمس والرطوبة</span></div><div><b>مقاسات مدروسة</b><span>من بلكونة صغيرة لحد فيلا كاملة</span></div><div><b>سعر معلن</b><span>تعرف الإجمالي قبل ما تطلب</span></div></div><div class="stats reveal"><div><b data-count="10">10</b><span>صنف بأسعاره المعلنة</span></div><div><b data-count="5">5</b><span>فئات خارجية</span></div><div><b data-count="3">3</b><span>مناطق تسليم موثقة</span></div></div><a class="btn btn-gold" href="#shop">شوف الكتالوج كله</a></div></div></section>
+<section id="story" class="band"><div class="wrap bandwrap"><div class="bandmedia"><picture><source type="image/avif" srcset="img/cat-corner.avif"><source type="image/webp" srcset="img/cat-corner.webp"><img src="img/cat-corner.jpg" alt="ركنة روفيندا في حديقة" width="600" height="450" loading="lazy" decoding="async"></picture><video class="bvid" muted loop playsinline preload="none" data-src="vid/why-loop.mp4" aria-hidden="true" tabindex="-1"></video></div><div class="bandtext reveal"><div class="eyebrow">THE ROVENDA STANDARD</div><h2>أكثر من أثاث… <em>مساحة بتعيش فيها</em></h2><p>كل قطعة بنختارها على أساس إنها تقعد في الشمس والمطر سنين، وتفضل بشكلها الأول. راتان ودوبار معالج، هيكل معدن ثابت، ووسائد قابلة للغسل — تفاصيل صغيرة بتفرق كل يوم.</p><div class="bandlist"><div><b>خامات خارجية</b><span>معالجة ضد الشمس والرطوبة</span></div><div><b>مقاسات مدروسة</b><span>من بلكونة صغيرة لحد فيلا كاملة</span></div><div><b>سعر معلن</b><span>تعرف الإجمالي قبل ما تطلب</span></div></div><div class="stats reveal"><div><b data-count="10">10</b><span>صنف بأسعاره المعلنة</span></div><div><b data-count="5">5</b><span>فئات خارجية</span></div><div><b data-count="3">3</b><span>مناطق تسليم موثقة</span></div></div><a class="btn btn-gold" href="#shop">شوف الكتالوج كله</a></div></div></section>
 <section id="deliveries" class="dark"><div class="wrap">
 <div class="sec-head reveal"><div class="eyebrow">DELIVERED WITH CARE</div><h2>تسليمات حقيقية لعملائنا</h2><p style="color:#cfd8ea">أطقم Rovenda وصلت واتركبت في بيوت عملائنا في:</p></div>
 <div class="deliv">
@@ -631,14 +649,14 @@ function render(){
  visibleIds=list.map(p=>p.id);
  document.getElementById('none').style.display=list.length?'none':'block';
  document.getElementById('grid').innerHTML=list.map((p,i)=>
- '<article class="card reveal in"><div class="ph" onclick="openLB('+p.id+')">'+picHTML(p)+'<span class="num">'+String(i+1).padStart(2,"0")+'</span>'+(p.badge?'<span class="badge">'+p.badge+'</span>':'')+'</div>'+
+ '<article class="card reveal in"><div class="ph" onclick="openLB('+p.id+')">'+picHTML(p)+'<video class="cvid" muted loop playsinline preload="none" data-src="vid/p'+p.id+'-loop.mp4" aria-hidden="true" tabindex="-1"></video>'+'<span class="num">'+String(i+1).padStart(2,"0")+'</span>'+(p.badge?'<span class="badge">'+p.badge+'</span>':'')+'</div>'+
  '<div class="bd"><div class="cat-lbl">'+LAT[ p.cat ]+'</div><h3>'+p.name+'</h3><p class="desc">'+p.desc+'</p>'+
  '<div class="specs"><span>'+p.seats+' أفراد</span><span>'+CATS[p.cat]+'</span></div>'+
  '<div class="price">'+fmt(p.price)+' <small>جنيه</small></div>'+
  '<div class="qtyrow"><div class="qty"><button onclick="chg('+p.id+',-1)">−</button><output id="q'+p.id+'">'+(qtys[p.id]||1)+'</output><button onclick="chg('+p.id+',1)">+</button></div>'+
  '<button class="addbtn" onclick="addCart('+p.id+',this)">ضيف للسلة</button></div>'+
  '<button class="orderbtn" onclick="orderOne('+p.id+')">اطلب الآن واتساب</button></div></article>').join('');
- hookImgs(document.getElementById('grid'));
+ hookImgs(document.getElementById('grid'));if(window.hookVids)window.hookVids();
 }
 function chg(id,d){qtys[id]=Math.max(1,(qtys[id]||1)+d);document.getElementById('q'+id).textContent=qtys[id]}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
@@ -649,8 +667,10 @@ function updateCart(){
  const box=document.getElementById('cartItems');
  if(!ids.length){box.innerHTML='<div class="empty">السلة فاضية لسه 🛋️<br>تصفح الكتالوج وضيف الطقم اللي يعجبك.</div>'}
  else box.innerHTML=ids.map((id,i)=>{const p=PRODUCTS.find(x=>x.id==id);return '<div class="citem" style="animation-delay:'+(i*55)+'ms"><img loading="lazy" decoding="async" src="'+p.img+'" alt=""><div style="flex:1"><h4>'+p.name+'</h4><div class="cp">'+fmt(p.price)+' جنيه × '+cart[id]+' = '+fmt(p.price*cart[id])+' جنيه</div><div class="qty" style="margin-top:8px;width:max-content"><button onclick="cartChg('+id+',-1)">−</button><output>'+cart[id]+'</output><button onclick="cartChg('+id+',1)">+</button></div></div><button class="rm" onclick="cartChg('+id+',-999)">حذف</button></div>'}).join('');
- tweenNum(document.getElementById('cartTotal'),ids.reduce((a,id)=>a+PRODUCTS.find(x=>x.id==id).price*cart[id],0),650,v=>fmt(Math.round(v))+' جنيه');
- saveCart();
+ const _tot=ids.reduce((a,id)=>a+PRODUCTS.find(x=>x.id==id).price*cart[id],0),_el=document.getElementById('cartTotal');
+ if(typeof tweenNum==='function')tweenNum(_el,_tot,650,v=>fmt(Math.round(v))+' جنيه');
+ else if(_el)_el.textContent=fmt(_tot)+' جنيه';
+ if(typeof saveCart==='function')saveCart();
 }
 function cartChg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];updateCart()}
 function openCart(){document.getElementById('drawer').classList.add('open')}
@@ -679,7 +699,8 @@ function openLB(id){const p=PRODUCTS.find(x=>x.id===id);lbId=id;lbQ=qtys[id]||1;
  document.getElementById('lbName').textContent=p.name;
  document.getElementById('lbDesc').textContent=p.desc||'';
  document.getElementById('lbSpecs').innerHTML='<span>'+p.seats+' أفراد</span><span>'+CATS[p.cat]+'</span>';
- tweenNum(document.getElementById('lbPrice'),p.price,560,v=>fmt(Math.round(v)));
+ if(typeof tweenNum==='function')tweenNum(document.getElementById('lbPrice'),p.price,560,v=>fmt(Math.round(v)));
+ else document.getElementById('lbPrice').textContent=fmt(p.price);
  document.getElementById('lbQty').textContent=lbQ;
  const multi=(visibleIds.length>1);
  document.getElementById('lbPrev').hidden=!multi;
@@ -1222,5 +1243,90 @@ function setLBImage(src,alt){
 })();
 </script>
 
+<script>
+(function(){
+ var RMv=matchMedia('(prefers-reduced-motion: reduce)');
+ var cn=navigator.connection||navigator.mozConnection||{};
+ var OK=true;
+ try{ if(RMv.matches)OK=false; if(cn.saveData)OK=false; if(/^(slow-2g|2g|3g)$/.test(cn.effectiveType||''))OK=false; }catch(e){}
+ var all=[];
+ function reg(v){ if(all.indexOf(v)<0)all.push(v); }
+ function load(v){ if(!OK)return false; var s=v.dataset.src; if(s&&!v.getAttribute('src')){ v.setAttribute('src',s); try{v.load()}catch(e){} } return !!s; }
+ function play(v){ if(!OK)return; load(v); var p=v.play(); if(p&&p.catch)p.catch(function(){});
+  var mark=function(){ if(!v.paused)v.classList.add('on') };
+  v.addEventListener('playing',mark,{once:true});
+  setTimeout(mark,200);
+ }
+ function stop(v){ try{v.pause()}catch(e){} v.classList.remove('on') }
+ function show(v){ v.classList.add('on') }
+ window.hookVids=function(){
+  if(!OK)return;
+  [].forEach.call(document.querySelectorAll('video.cvid'),function(v){
+   reg(v); if(v.dataset.hooked)return; v.dataset.hooked='1';
+   v.addEventListener('playing',function(){show(v)});
+   v.addEventListener('mouseenter',function(){play(v)});
+  });
+ };
+ if(!OK){ // reduced motion / data saver: keep stills, drop any video nodes that would never play
+  document.querySelectorAll('video').forEach(function(v){v.removeAttribute('data-src')});
+  return;
+ }
+ // hero
+ var hv=document.querySelector('.hero .bgvid');
+ if(hv){
+  var mob=matchMedia('(max-width:700px)');
+  var msrc=hv.getAttribute('data-src-m'), dsrc=hv.getAttribute('data-src');
+  hv.dataset.src = (mob.matches && msrc) ? msrc : dsrc;
+  reg(hv); hv.addEventListener('playing',function(){show(hv)});
+  var startHero=function(){ play(hv) };
+  if(document.readyState==='complete')setTimeout(startHero,600);
+  else window.addEventListener('load',function(){setTimeout(startHero,600)});
+ }
+ // cards: hover on pointer devices, in-view on touch
+ var hovery=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ var grid=document.getElementById('grid');
+ if(grid){
+  grid.addEventListener('mouseover',function(e){
+   if(!hovery)return; var c=e.target.closest&&e.target.closest('.card'); if(!c)return;
+   var v=c.querySelector('video.cvid'); if(v&&!v.classList.contains('on'))play(v);
+  });
+  grid.addEventListener('mouseleave',function(){ [].forEach.call(grid.querySelectorAll('video.cvid'),stop); });
+  grid.addEventListener('mouseout',function(e){
+   if(!hovery)return; var c=e.target.closest&&e.target.closest('.card'); if(!c)return;
+   if(c.contains(e.relatedTarget))return; var v=c.querySelector('video.cvid'); if(v)stop(v);
+  });
+ }
+ var bands=[].slice.call(document.querySelectorAll('.bvid'));
+ var inView=new Set();
+ var cardIO=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+   var v=e.target.querySelector?e.target.querySelector('video.cvid'):null; if(!v)return;
+   if(e.isIntersecting){ inView.add(v); if(!hovery)play(v); }
+   else { inView.delete(v); if(!hovery)stop(v); }
+  });
+ },{threshold:.55});
+ var bandIO=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+   var v=e.target;
+   if(e.isIntersecting){ inView.add(v); play(v); } else { inView.delete(v); stop(v); }
+  });
+ },{threshold:.35});
+ function observe(){
+  document.querySelectorAll('#grid .card').forEach(function(c){ if(!c.dataset.obs){ c.dataset.obs='1'; cardIO.observe(c);} });
+ }
+ window.hookVids=function(){ if(!OK)return; [].forEach.call(document.querySelectorAll('video.cvid'),reg); observe(); };
+ bands.forEach(function(v){
+  var m=v.getAttribute('data-src-m'), d=v.getAttribute('data-src');
+  if(m&&matchMedia('(max-width:700px)').matches)v.dataset.src=m;
+  bandIO.observe(v);
+ });
+ observe();
+ window.hookVids();
+ document.addEventListener('visibilitychange',function(){
+  if(document.hidden){ [].forEach.call(document.querySelectorAll('video'),function(v){try{v.pause()}catch(e){}}); }
+  else { if(hv&&!document.hidden&&document.querySelector('.hero'))play(hv); inView.forEach(function(v){play(v)}); }
+ });
+})();
+</script>
 </body>
 </html>
