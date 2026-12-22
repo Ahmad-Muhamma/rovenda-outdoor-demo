@@ -133,6 +133,7 @@ section{padding:104px 0}
 .chip:hover{border-color:var(--brass);color:var(--ink)}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+@media(min-width:1200px){.grid>.card:last-child:nth-child(3n+1):not(:first-child){grid-column:2}}
 .card{background:var(--paper);border-radius:var(--r);overflow:hidden;border:1px solid rgba(15,26,21,.07);display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
 .card .ph{position:relative;aspect-ratio:4/3;background:var(--sand);cursor:zoom-in;overflow:hidden}
