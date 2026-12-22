@@ -527,7 +527,7 @@ footer .cols{grid-template-columns:1fr;gap:26px}
 <div class="lookbar" aria-hidden="true"><i id="lookfill"></i></div>
 </div></div></section>
 <section id="story" class="band"><div class="wrap bandwrap"><div class="bandmedia"><picture><source type="image/avif" srcset="img/cat-corner.avif"><source type="image/webp" srcset="img/cat-corner.webp"><img src="img/cat-corner.jpg" alt="ركنة روفيندا في حديقة" width="600" height="450" loading="lazy" decoding="async"></picture><video class="bvid" muted loop playsinline preload="none" data-src="vid/why-loop.mp4" aria-hidden="true" tabindex="-1"></video></div><div class="bandtext reveal"><div class="eyebrow">THE ROVENDA STANDARD</div><h2>أكثر من أثاث… <em>مساحة بتعيش فيها</em></h2><p>كل قطعة بنختارها على أساس إنها تقعد في الشمس والمطر سنين، وتفضل بشكلها الأول. راتان ودوبار معالج، هيكل معدن ثابت، ووسائد قابلة للغسل — تفاصيل صغيرة بتفرق كل يوم.</p><div class="bandlist"><div><b>خامات خارجية</b><span>معالجة ضد الشمس والرطوبة</span></div><div><b>مقاسات مدروسة</b><span>من بلكونة صغيرة لحد فيلا كاملة</span></div><div><b>سعر معلن</b><span>تعرف الإجمالي قبل ما تطلب</span></div></div><div class="stats reveal"><div><b data-count="10">10</b><span>صنف بأسعاره المعلنة</span></div><div><b data-count="5">5</b><span>فئات خارجية</span></div><div><b data-count="3">3</b><span>مناطق تسليم موثقة</span></div></div><a class="btn btn-gold" href="#shop">شوف الكتالوج كله</a></div></div></section>
-<section id="deliveries" class="dark"><div class="wrap">
+<section id="deliveries" class="dark" style="border-top:1px solid rgba(201,162,39,.26)"><div class="wrap">
 <div class="sec-head reveal"><div class="eyebrow">DELIVERED WITH CARE</div><h2>تسليمات حقيقية لعملائنا</h2><p style="color:#cfd8ea">أطقم Rovenda وصلت واتركبت في بيوت عملائنا في:</p></div>
 <div class="deliv">
 <div class="dcard reveal"><div class="pin"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><h3>الشيخ زايد</h3><p>تسليمات موثقة لأطقم جلوس وركنات في حدائق وتراسات زايد.</p></div>
@@ -769,7 +769,7 @@ function afterIdle(fn){
  if(document.readyState==='complete')fn();
  else window.addEventListener('load',fn,{once:true});
 }
-afterIdle(()=>{hookImgs(document);if('requestIdleCallback' in window)requestIdleCallback(()=>warmCache(),{timeout:1500});else setTimeout(warmCache,600)});
+afterIdle(()=>{hookImgs(document);const go=()=>{if('requestIdleCallback' in window)requestIdleCallback(()=>warmCache(),{timeout:1500});else warmCache()};if(document.readyState==='complete')setTimeout(go,1200);else window.addEventListener('load',()=>setTimeout(go,1200),{once:true})});
 
 </script>
 <style>
@@ -1279,8 +1279,9 @@ function setLBImage(src,alt){
   hv.dataset.src = (mob.matches && msrc) ? msrc : dsrc;
   reg(hv); hv.addEventListener('playing',function(){show(hv)});
   var startHero=function(){ play(hv) };
-  if(document.readyState==='complete')setTimeout(startHero,600);
-  else window.addEventListener('load',function(){setTimeout(startHero,600)});
+  var HERO_DELAY=1500;
+  if(document.readyState==='complete')setTimeout(startHero,HERO_DELAY);
+  else window.addEventListener('load',function(){setTimeout(startHero,HERO_DELAY)});
  }
  // cards: hover on pointer devices, in-view on touch
  var hovery=matchMedia('(hover:hover) and (pointer:fine)').matches;
